@@ -1,15 +1,17 @@
 import { useState } from "react"
 
-
 interface ProfileInterface{
     name : string,
     address : string,
     email : string,
     city : string,
-    image: string
+    image: string,
+    state:string,
+    country:string,
+    phone:string
 }
 
-function ProfilCard({name, address, email, city,image} : ProfileInterface) {
+function ProfilCard({name, address, email, city,image,state,country,phone} : ProfileInterface) {
   const [like,setLike] = useState<boolean>(false);
   const handleClick =()=>{
     setLike(!like)
@@ -21,7 +23,7 @@ function ProfilCard({name, address, email, city,image} : ProfileInterface) {
         {/* RIGHT — Avatar & stats */}
         <UserImage image={image}/>
         {/* MIDDLE — Info */}
-        <UserInfo email={email} city={city}/>
+        <UserInfo email={email} city={city} state={state} country={country} phone={phone}/>
         {/* LEFT — Profile basic info */}
         <UserNameAndAdresse name={name} address={address}/>
         <button style={
@@ -36,7 +38,6 @@ function ProfilCard({name, address, email, city,image} : ProfileInterface) {
       >Like</button>
       </div>
       <div>
-        
       </div>
     </div>
   )
@@ -53,14 +54,14 @@ function UserNameAndAdresse({name, address} : ProfileInterface)
           </button>
         </div>
 }
-function UserInfo({email, city} : ProfileInterface)
+function UserInfo({email, city,state,country,phone} : ProfileInterface)
 {
     return <div className="info flex flex-col justify-start space-y-4 text-gray-700">
           <p><span className="font-semibold">Email:</span> {email}</p>
           <p><span className="font-semibold">City:</span>{city}</p>
-          <p><span className="font-semibold">State:</span> California</p>
-          <p><span className="font-semibold">Country:</span> USA</p>
-          <p><span className="font-semibold">Phone:</span> +1 234 567 890</p>
+          <p><span className="font-semibold">State:</span> {state}</p>
+          <p><span className="font-semibold">Country:</span> {country}</p>
+          <p><span className="font-semibold">Phone:</span> {phone}</p>
     </div>
 }
 function UserImage({image}:ProfileInterface)
