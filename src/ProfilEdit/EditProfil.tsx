@@ -1,10 +1,29 @@
+import type { ChangeEvent } from "react";
 import type { FormEvent } from "react"
+import { useState } from "react";
 
+type FormData ={
+  name : string,
+  email: string,
+  phone: string,
+}
 function EditProfil()
 {
- const [formData,] 
+  const [formData,setFormData] = useState<FormData>({name:"",email:"",phone:""})
   const handleSubmit = (e:FormEvent)=>{
     e.preventDefault();
+    alert(`${formData.name} ${formData.email} ${formData.phone}`)
+  }
+  const handleChange=(e:ChangeEvent)=>{
+    const {name,value} = e.target;
+    console.log(name);
+     console.log(value);
+     setFormData({...formData,[name]:value})
+   /* const name =e.target.name;
+    setFormData((prev:FormData)=>{
+      ...prev, prev[name]:data
+    })*/
+
   }
     return <div  className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
         <form onSubmit={handleSubmit}
@@ -16,10 +35,8 @@ function EditProfil()
     <div>
       <label className="block text-sm font-medium text-gray-700">Nom complet</label>
       <input
-      onChange={(e:FormEvent)=>{setFormData((e.target as HTMLFormElement).elements.name.value) 
-        console.log(formData);
-        
-      }}
+        value={formData.name}
+        onChange={handleChange}
         type="text"
         name="name"
         required
@@ -29,8 +46,10 @@ function EditProfil()
     <div>
       <label className="block text-sm font-medium text-gray-700">Email</label>
       <input
+      value={formData.email}
         type="email"
         name="email"
+        onChange={handleChange}
         required
         className="mt-1 w-full p-2 rounded-lg border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
       />
@@ -39,7 +58,9 @@ function EditProfil()
     <div>
       <label className="block text-sm font-medium text-gray-700">Téléphone</label>
       <input
+      value={formData.tel}
         type="tel"
+        onChange={handleChange}
         name="phone"
         className="mt-1 w-full p-2 rounded-lg border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
       />
