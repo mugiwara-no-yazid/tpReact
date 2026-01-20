@@ -1,0 +1,8 @@
+.main .Stats{
+    display: flex;
+    flex-direction: row;
+}
+.Stats
+{
+    width: 50vw;
+}
